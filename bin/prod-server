@@ -3,7 +3,9 @@
 # Secrets live in .env.production.local (untracked).
 set -e
 cd "$(dirname "$0")/.."
-export PATH="$HOME/.local/share/mise/installs/ruby/4.0.7/bin:/opt/homebrew/bin:/usr/bin:/bin"
+# Use the mise-installed Ruby matching .ruby-version (e.g. "ruby-4.0.10" -> 4.0.10).
+RUBY_VERSION="$(sed 's/^ruby-//' .ruby-version)"
+export PATH="$HOME/.local/share/mise/installs/ruby/$RUBY_VERSION/bin:/opt/homebrew/bin:/usr/bin:/bin"
 set -a
 . ./.env.production.local
 set +a
