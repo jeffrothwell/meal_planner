@@ -1,5 +1,5 @@
 import React from 'react'
-import { useParams, useNavigate, Navigate } from 'react-router-dom'
+import { useParams, useNavigate, Navigate } from 'react-router'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getMealPlan, getNewPlanData, createMealPlan, updateMealPlan } from '../api/mealPlans'
 import { getActiveMeals } from '../api/meals'

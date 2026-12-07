@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Link, useParams, useNavigate } from 'react-router-dom'
+import { Link, useParams, useNavigate } from 'react-router'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getMeal, getMeals, createMeal, updateMeal } from '../api/meals'
 import { SEASONAL_LABELS } from '../utils/meals'
