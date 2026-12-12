@@ -39,10 +39,8 @@ async function request(path, { method = 'GET', body } = {}) {
   let response = await send(path, { method, body })
   let data     = response.ok ? null : await response.json().catch(() => ({}))
 
-  // A CSRF rejection is a 422 with an empty body; real validation failures are 422s
-  // that carry `error` / `errors`. On a CSRF rejection, refresh the token and retry once.
-  const csrfRejected = response.status === 422 && !data.error && !data.errors
-  if (csrfRejected && await refreshCsrfToken()) {
+  // On a CSRF rejection (labelled by ApplicationController), refresh the token and retry once.
+  if (data?.code === 'invalid_csrf_token' && await refreshCsrfToken()) {
     response = await send(path, { method, body })
     data     = response.ok ? null : await response.json().catch(() => ({}))
   }
